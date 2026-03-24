@@ -1,0 +1,654 @@
+/* ============================================================
+   TypeForge — Typing Speed Test
+   style.css  |  JetBrains Mono + Syne  |  Dark/Light themes
+   ============================================================ */
+
+/* ── 0. DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+  --font-mono  : 'JetBrains Mono', monospace;
+  --font-sans  : 'Syne', sans-serif;
+
+  /* Shared */
+  --radius-sm  : 6px;
+  --radius-md  : 14px;
+  --radius-lg  : 22px;
+  --trans      : 0.22s cubic-bezier(.4,0,.2,1);
+  --trans-slow : 0.45s cubic-bezier(.4,0,.2,1);
+
+  /* Dark theme (default) */
+  --bg-body    : #0e0f14;
+  --bg-card    : #14151d;
+  --bg-input   : #1a1b26;
+  --bg-stat    : #1e2030;
+  --border     : rgba(255,255,255,.07);
+  --border-hi  : rgba(255,255,255,.15);
+
+  --text-1     : #e8eaf0;
+  --text-2     : #8890a8;
+  --text-3     : #525870;
+
+  --accent     : #7ee8a2;        /* mint green */
+  --accent-2   : #60a5fa;        /* sky blue   */
+  --accent-err : #f87171;        /* rose red   */
+  --accent-glow: rgba(126,232,162,.18);
+
+  --logo-grad  : linear-gradient(135deg, #7ee8a2, #60a5fa);
+  --btn-grad   : linear-gradient(135deg, #7ee8a2 0%, #3dd6f5 100%);
+  --btn-grad-2 : linear-gradient(135deg, #3b4058 0%, #252736 100%);
+
+  --shadow-sm  : 0 2px 8px rgba(0,0,0,.35);
+  --shadow-md  : 0 8px 28px rgba(0,0,0,.45);
+  --shadow-lg  : 0 20px 60px rgba(0,0,0,.6);
+  --shadow-glow: 0 0 40px rgba(126,232,162,.12);
+}
+
+/* Light theme override */
+[data-theme="light"] {
+  --bg-body    : #f0f2f8;
+  --bg-card    : #ffffff;
+  --bg-input   : #f8f9fc;
+  --bg-stat    : #ffffff;
+  --border     : rgba(0,0,0,.08);
+  --border-hi  : rgba(0,0,0,.15);
+
+  --text-1     : #1a1c2a;
+  --text-2     : #5a6080;
+  --text-3     : #9aa0bc;
+
+  --accent     : #16a34a;
+  --accent-2   : #2563eb;
+  --accent-err : #dc2626;
+  --accent-glow: rgba(22,163,74,.12);
+
+  --logo-grad  : linear-gradient(135deg, #16a34a, #2563eb);
+  --btn-grad   : linear-gradient(135deg, #16a34a, #0ea5e9);
+  --btn-grad-2 : linear-gradient(135deg, #e2e8f0, #cbd5e1);
+
+  --shadow-sm  : 0 2px 8px rgba(0,0,0,.08);
+  --shadow-md  : 0 8px 28px rgba(0,0,0,.12);
+  --shadow-lg  : 0 20px 60px rgba(0,0,0,.15);
+  --shadow-glow: 0 0 40px rgba(22,163,74,.08);
+}
+
+/* ── 1. RESET & BASE ───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family      : var(--font-sans);
+  background-color : var(--bg-body);
+  color            : var(--text-1);
+  min-height       : 100vh;
+  display          : flex;
+  flex-direction   : column;
+  align-items      : center;
+  transition       : background-color var(--trans-slow), color var(--trans-slow);
+  overflow-x       : hidden;
+}
+
+/* Subtle grid overlay on body */
+body::before {
+  content    : '';
+  position   : fixed;
+  inset      : 0;
+  background : repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 39px,
+    var(--border) 40px
+  ),
+  repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 39px,
+    var(--border) 40px
+  );
+  pointer-events : none;
+  opacity        : 0.4;
+  z-index        : 0;
+}
+
+/* ── 2. HEADER ─────────────────────────────────────────────── */
+.site-header {
+  width            : 100%;
+  padding          : 18px 32px;
+  display          : flex;
+  justify-content  : center;
+  position         : relative;
+  z-index          : 10;
+  border-bottom    : 1px solid var(--border);
+  backdrop-filter  : blur(12px);
+  background       : rgba(14,15,20,.6);
+  transition       : background var(--trans-slow);
+}
+
+[data-theme="light"] .site-header {
+  background : rgba(240,242,248,.7);
+}
+
+.header-inner {
+  width           : 100%;
+  max-width       : 860px;
+  display         : flex;
+  justify-content : space-between;
+  align-items     : center;
+}
+
+.logo {
+  font-family  : var(--font-sans);
+  font-size    : 1.35rem;
+  font-weight  : 800;
+  letter-spacing: .02em;
+  background   : var(--logo-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  user-select  : none;
+}
+
+.logo-bracket {
+  opacity     : 0.6;
+  font-weight : 400;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display      : flex;
+  align-items  : center;
+  gap          : 7px;
+  background   : var(--bg-stat);
+  border       : 1px solid var(--border-hi);
+  border-radius: var(--radius-sm);
+  padding      : 7px 14px;
+  cursor       : pointer;
+  font-family  : var(--font-sans);
+  font-size    : .8rem;
+  font-weight  : 600;
+  color        : var(--text-2);
+  transition   : background var(--trans), border-color var(--trans), color var(--trans), transform var(--trans);
+}
+
+.theme-toggle:hover {
+  background    : var(--bg-input);
+  border-color  : var(--accent);
+  color         : var(--accent);
+  transform     : translateY(-1px);
+}
+
+.toggle-icon { font-size: 1rem; }
+
+/* ── 3. HERO ───────────────────────────────────────────────── */
+.hero {
+  position   : relative;
+  z-index    : 5;
+  text-align : center;
+  padding    : 42px 24px 20px;
+}
+
+.hero-sub {
+  font-family    : var(--font-mono);
+  font-size      : .9rem;
+  color          : var(--text-3);
+  letter-spacing : .08em;
+  text-transform : uppercase;
+}
+
+/* ── 4. GAME WRAPPER ───────────────────────────────────────── */
+.game-wrapper {
+  position      : relative;
+  z-index       : 5;
+  width         : 100%;
+  max-width     : 860px;
+  padding       : 0 24px 48px;
+  display       : flex;
+  flex-direction: column;
+  gap           : 20px;
+}
+
+/* ── 5. STATS BAR ──────────────────────────────────────────── */
+.stats-bar {
+  display              : grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap                  : 14px;
+}
+
+.stat-card {
+  background   : var(--bg-stat);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding      : 18px 14px 14px;
+  text-align   : center;
+  display      : flex;
+  flex-direction: column;
+  align-items  : center;
+  gap          : 4px;
+  box-shadow   : var(--shadow-sm);
+  transition   : background var(--trans-slow), border-color var(--trans), box-shadow var(--trans);
+  position     : relative;
+  overflow     : hidden;
+}
+
+.stat-card::before {
+  content       : '';
+  position      : absolute;
+  top           : 0; left: 50%;
+  transform     : translateX(-50%);
+  width         : 40%;
+  height        : 2px;
+  background    : var(--accent);
+  border-radius : 0 0 4px 4px;
+  opacity       : 0;
+  transition    : opacity var(--trans);
+}
+
+.stat-card:hover::before { opacity: 1; }
+
+.stat-timer { border-color: rgba(126,232,162,.2); }
+[data-theme="light"] .stat-timer { border-color: rgba(22,163,74,.2); }
+
+.stat-value {
+  font-family  : var(--font-mono);
+  font-size    : 2.2rem;
+  font-weight  : 700;
+  color        : var(--text-1);
+  line-height  : 1;
+  transition   : color var(--trans);
+}
+
+.stat-label {
+  font-family    : var(--font-sans);
+  font-size      : .72rem;
+  font-weight    : 600;
+  letter-spacing : .1em;
+  text-transform : uppercase;
+  color          : var(--text-3);
+}
+
+/* Pulse animation for timer when low */
+@keyframes pulse-red {
+  0%, 100% { color: var(--accent-err); }
+  50%       { color: var(--text-1); }
+}
+
+.stat-card.timer-low .stat-value {
+  animation: pulse-red 0.8s ease infinite;
+}
+
+/* ── 6. PROGRESS BAR ───────────────────────────────────────── */
+.progress-track {
+  width         : 100%;
+  height        : 4px;
+  background    : var(--bg-stat);
+  border-radius : 99px;
+  overflow      : hidden;
+  border        : 1px solid var(--border);
+}
+
+.progress-fill {
+  height        : 100%;
+  width         : 100%;
+  background    : var(--btn-grad);
+  border-radius : 99px;
+  transform-origin: left center;
+  transition    : width 1s linear, background .4s ease;
+}
+
+.progress-fill.low  { background: linear-gradient(90deg, #f87171, #fb923c); }
+
+/* ── 7. TEXT DISPLAY ───────────────────────────────────────── */
+.text-display {
+  background    : var(--bg-card);
+  border        : 1px solid var(--border);
+  border-radius : var(--radius-lg);
+  padding       : 28px 32px;
+  font-family   : var(--font-mono);
+  font-size     : 1.08rem;
+  line-height   : 2;
+  letter-spacing: .01em;
+  color         : var(--text-3);
+  word-break    : break-word;
+  box-shadow    : var(--shadow-md);
+  min-height    : 120px;
+  transition    : background var(--trans-slow), border-color var(--trans), box-shadow var(--trans);
+  position      : relative;
+  overflow      : hidden;
+  user-select   : none;
+}
+
+/* Character states */
+.text-display .char { transition: color .08s, background .08s; }
+
+.text-display .char.correct {
+  color: var(--accent);
+}
+
+.text-display .char.incorrect {
+  color           : var(--accent-err);
+  background      : rgba(248, 113, 113, .12);
+  border-radius   : 2px;
+}
+
+.text-display .char.current {
+  position        : relative;
+  color           : var(--text-1);
+}
+
+.text-display .char.current::after {
+  content      : '';
+  position     : absolute;
+  left         : 0; bottom: -2px;
+  width        : 100%; height: 2px;
+  background   : var(--accent);
+  border-radius: 99px;
+  animation    : blink-cursor .7s ease infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── 8. INPUT AREA ─────────────────────────────────────────── */
+.input-wrapper {
+  position : relative;
+}
+
+.type-input {
+  width          : 100%;
+  background     : var(--bg-input);
+  border         : 1px solid var(--border);
+  border-radius  : var(--radius-md);
+  padding        : 18px 22px;
+  font-family    : var(--font-mono);
+  font-size      : 1rem;
+  color          : var(--text-1);
+  resize         : none;
+  height         : 90px;
+  outline        : none;
+  box-shadow     : var(--shadow-sm);
+  transition     : border-color var(--trans), box-shadow var(--trans), background var(--trans-slow);
+  caret-color    : var(--accent);
+}
+
+.type-input::placeholder {
+  color  : var(--text-3);
+  font-size: .9rem;
+}
+
+.type-input:focus {
+  border-color : var(--accent);
+  box-shadow   : 0 0 0 3px var(--accent-glow), var(--shadow-sm);
+}
+
+/* Glow layer behind input */
+.input-glow {
+  position      : absolute;
+  inset         : -1px;
+  border-radius : var(--radius-md);
+  background    : var(--btn-grad);
+  filter        : blur(18px);
+  opacity       : 0;
+  z-index       : -1;
+  transition    : opacity var(--trans);
+  pointer-events: none;
+}
+
+.type-input:focus + .input-glow { opacity: .08; }
+
+/* ── 9. BUTTONS ────────────────────────────────────────────── */
+.actions {
+  display    : flex;
+  gap        : 12px;
+  flex-wrap  : wrap;
+}
+
+.btn {
+  display      : inline-flex;
+  align-items  : center;
+  gap          : 8px;
+  padding      : 12px 26px;
+  border-radius: var(--radius-md);
+  font-family  : var(--font-sans);
+  font-size    : .9rem;
+  font-weight  : 700;
+  letter-spacing:.04em;
+  cursor       : pointer;
+  border       : none;
+  transition   : transform var(--trans), box-shadow var(--trans), filter var(--trans);
+  position     : relative;
+  overflow     : hidden;
+}
+
+.btn::before {
+  content    : '';
+  position   : absolute;
+  inset      : 0;
+  background : rgba(255,255,255,.12);
+  opacity    : 0;
+  transition : opacity var(--trans);
+}
+
+.btn:hover::before  { opacity: 1; }
+.btn:active         { transform: scale(.97); }
+
+.btn-restart {
+  background   : var(--btn-grad);
+  color        : #0e1410;
+  box-shadow   : 0 4px 18px rgba(126,232,162,.25);
+}
+
+.btn-restart:hover {
+  transform    : translateY(-2px);
+  box-shadow   : 0 8px 28px rgba(126,232,162,.4);
+}
+
+.btn-new {
+  background   : var(--btn-grad-2);
+  color        : var(--text-1);
+  border       : 1px solid var(--border-hi);
+  box-shadow   : var(--shadow-sm);
+}
+
+.btn-new:hover {
+  transform     : translateY(-2px);
+  border-color  : var(--accent-2);
+  box-shadow    : 0 8px 22px rgba(96,165,250,.2);
+}
+
+.btn-icon { font-size: 1.1rem; }
+
+/* ── 10. RESULTS OVERLAY ───────────────────────────────────── */
+.results-overlay {
+  position  : fixed;
+  inset     : 0;
+  background: rgba(8,8,14,.82);
+  backdrop-filter: blur(14px);
+  display   : flex;
+  align-items: center;
+  justify-content: center;
+  z-index   : 100;
+  padding   : 24px;
+  animation : fadeIn .3s ease;
+}
+
+.results-overlay[hidden] { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.results-card {
+  background    : var(--bg-card);
+  border        : 1px solid var(--border-hi);
+  border-radius : var(--radius-lg);
+  padding       : 44px 48px;
+  max-width     : 520px;
+  width         : 100%;
+  box-shadow    : var(--shadow-lg), var(--shadow-glow);
+  animation     : slideUp .4s cubic-bezier(.34,1.56,.64,1);
+  position      : relative;
+  overflow      : hidden;
+}
+
+/* Decorative glow strip at top */
+.results-card::before {
+  content    : '';
+  position   : absolute;
+  top: -1px; left: 15%; right: 15%;
+  height     : 2px;
+  background : var(--btn-grad);
+  border-radius: 0 0 4px 4px;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(32px) scale(.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1);      opacity: 1; }
+}
+
+.results-header {
+  text-align : center;
+  margin-bottom: 34px;
+}
+
+.results-badge {
+  font-family    : var(--font-mono);
+  font-size      : .72rem;
+  letter-spacing : .14em;
+  text-transform : uppercase;
+  color          : var(--accent);
+  border         : 1px solid var(--accent);
+  border-radius  : 99px;
+  padding        : 4px 14px;
+  display        : inline-block;
+  margin-bottom  : 14px;
+}
+
+.results-title {
+  font-family  : var(--font-sans);
+  font-size    : 1.9rem;
+  font-weight  : 800;
+  color        : var(--text-1);
+}
+
+.results-grid {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 16px;
+  margin-bottom        : 24px;
+}
+
+.result-item {
+  background    : var(--bg-stat);
+  border        : 1px solid var(--border);
+  border-radius : var(--radius-md);
+  padding       : 20px 16px;
+  text-align    : center;
+  display       : flex;
+  flex-direction: column;
+  align-items   : center;
+  gap           : 6px;
+  transition    : background var(--trans-slow);
+}
+
+.result-num {
+  font-family  : var(--font-mono);
+  font-size    : 2.4rem;
+  font-weight  : 700;
+  color        : var(--accent);
+  line-height  : 1;
+}
+
+.result-lbl {
+  font-size      : .72rem;
+  font-weight    : 600;
+  letter-spacing : .1em;
+  text-transform : uppercase;
+  color          : var(--text-3);
+}
+
+.result-rating {
+  text-align   : center;
+  font-family  : var(--font-sans);
+  font-size    : 1rem;
+  font-weight  : 600;
+  color        : var(--text-2);
+  margin-bottom: 28px;
+  min-height   : 24px;
+}
+
+.results-actions {
+  display         : flex;
+  justify-content : center;
+}
+
+.results-actions .btn-restart {
+  width    : 100%;
+  justify-content: center;
+  padding  : 15px 26px;
+  font-size: 1rem;
+}
+
+/* ── 11. FOOTER ────────────────────────────────────────────── */
+.site-footer {
+  position       : relative;
+  z-index        : 5;
+  text-align     : center;
+  padding        : 24px;
+  font-family    : var(--font-mono);
+  font-size      : .72rem;
+  letter-spacing : .08em;
+  color          : var(--text-3);
+  border-top     : 1px solid var(--border);
+  width          : 100%;
+  margin-top     : auto;
+}
+
+/* ── 12. RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .header-inner     { gap: 12px; }
+  .logo             { font-size: 1.1rem; }
+  .stats-bar        { grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .stat-value       { font-size: 1.6rem; }
+  .stat-label       { font-size: .62rem; }
+  .text-display     { padding: 20px 18px; font-size: .95rem; }
+  .type-input       { font-size: .9rem; }
+  .results-card     { padding: 32px 24px; }
+  .result-num       { font-size: 2rem; }
+  .results-title    { font-size: 1.5rem; }
+  .btn              { padding: 11px 18px; font-size: .82rem; }
+}
+
+@media (max-width: 400px) {
+  .stats-bar        { grid-template-columns: repeat(3,1fr); gap: 6px; }
+  .stat-card        { padding: 14px 8px 10px; }
+  .stat-value       { font-size: 1.4rem; }
+  .hero             { padding-top: 28px; }
+}
+
+/* ── 13. UTILITY ───────────────────────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+}
+
+/* Smooth theme transition on all elements */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(.4,0,.2,1);
+}
+
+/* Override for things that should NOT transition color */
+.char, .progress-fill, .stat-value,
+.type-input, .btn { transition-property: none; }
+
+.type-input        { transition: border-color .22s, box-shadow .22s, background .28s; }
+.stat-value        { transition: color .18s; }
+.progress-fill     { transition: width 1s linear, background .4s ease; }
+.btn               { transition: transform .22s, box-shadow .22s, filter .22s; }
+.btn::before       { transition: opacity .22s; }
