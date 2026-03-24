@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeForge — Speed Test</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+ 
+  <!-- ░░ HEADER ░░ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bracket">&lt;</span>
+        Please Type
+        <span class="logo-bracket">/&gt;</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+        <span class="toggle-icon" id="themeIcon">☀️</span>
+        <span class="toggle-label" id="themeLabel">Light</span>
+      </button>
+    </div>
+  </header>
+ 
+  <!-- ░░ HERO TAGLINE ░░ -->
+  <section class="hero">
+    <p class="hero-sub">How fast can you type? Prove it.</p>
+  </section>
+ 
+  <!-- ░░ MAIN GAME CONTAINER ░░ -->
+  <main class="game-wrapper">
+ 
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stat-card" id="statWpm">
+        <span class="stat-value" id="wpmValue">0</span>
+        <span class="stat-label">WPM</span>
+      </div>
+      <div class="stat-card" id="statAcc">
+        <span class="stat-value" id="accValue">100</span>
+        <span class="stat-label">Accuracy %</span>
+      </div>
+      <div class="stat-card stat-timer" id="statTime">
+        <span class="stat-value" id="timeValue">60</span>
+        <span class="stat-label">Seconds</span>
+      </div>
+    </div>
+ 
+    <!-- TIMER PROGRESS BAR -->
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+ 
+    <!-- PARAGRAPH DISPLAY -->
+    <div class="text-display" id="textDisplay" aria-label="Text to type"></div>
+ 
+    <!-- INPUT AREA -->
+    <div class="input-wrapper">
+      <textarea
+        class="type-input"
+        id="typeInput"
+        placeholder="Start typing to begin the test…"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Typing input"
+      ></textarea>
+      <div class="input-glow" aria-hidden="true"></div>
+    </div>
+ 
+    <!-- ACTION BUTTONS -->
+    <div class="actions">
+      <button class="btn btn-restart" id="restartBtn">
+        <span class="btn-icon">↺</span> Restart
+      </button>
+      <button class="btn btn-new" id="newTextBtn">
+        <span class="btn-icon">⟳</span> New Text
+      </button>
+    </div>
+ 
+  </main>
+ 
+  <!-- ░░ RESULTS OVERLAY ░░ -->
+  <div class="results-overlay" id="resultsOverlay" hidden>
+    <div class="results-card">
+      <div class="results-header">
+        <span class="results-badge">Test Complete</span>
+        <h2 class="results-title">Your Results</h2>
+      </div>
+      <div class="results-grid">
+        <div class="result-item">
+          <span class="result-num" id="finalWpm">0</span>
+          <span class="result-lbl">Words / Min</span>
+        </div>
+        <div class="result-item">
+          <span class="result-num" id="finalAcc">0</span>
+          <span class="result-lbl">Accuracy %</span>
+        </div>
+        <div class="result-item">
+          <span class="result-num" id="finalCorrect">0</span>
+          <span class="result-lbl">Correct Chars</span>
+        </div>
+        <div class="result-item">
+          <span class="result-num" id="finalErrors">0</span>
+          <span class="result-lbl">Errors</span>
+        </div>
+      </div>
+      <div class="result-rating" id="resultRating"></div>
+      <div class="results-actions">
+        <button class="btn btn-restart" id="resultsRestartBtn">Play Again</button>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="site-footer">
+    <p>Built with precision · No frameworks · Pure JS</p>
+  </footer>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
+ 
